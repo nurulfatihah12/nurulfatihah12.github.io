@@ -1,44 +1,605 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ms">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My SCST1133 E-Portfolio</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[Nama Anda] – SCST1133 E-Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0F172A;      /* Deep Navy */
+      --accent: #2563EB;       /* Tech Blue */
+      --accent-soft: #EFF6FF;  /* Light Blue Tint */
+      --bg: #F8FAFC;           /* Crisp Off-White */
+      --card-bg: #FFFFFF;      /* Pure White */
+      --text-main: #1E293B;    /* Slate Dark */
+      --text-muted: #64748B;   /* Slate Gray */
+      --border: #E2E8F0;       /* Subtle Border */
+      --radius: 12px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.65;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Navigation Bar */
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand span {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    nav {
+      display: flex;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+      background: var(--bg);
+    }
+
+    nav a.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    /* Main Content Container */
+    main {
+      flex: 1;
+      max-width: 1080px;
+      width: 100%;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .page-section {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Header */
+    .section-header {
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .section-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+      display: inline-block;
+    }
+
+    .section-header h1 {
+      font-size: 2rem;
+      color: var(--primary);
+      letter-spacing: -0.025em;
+    }
+
+    /* Hero Card (Home) */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #1E293B 100%);
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 3.5rem 2.5rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(37, 99, 235, 0.25);
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      color: #BFDBFE;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.35rem 0.9rem;
+      border-radius: 99px;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      letter-spacing: -0.03em;
+    }
+
+    .hero p {
+      color: #CBD5E1;
+      max-width: 650px;
+      font-size: 1.05rem;
+      margin-bottom: 2rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.4rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: #1D4ED8;
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #FFFFFF;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Cards & Grids */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .card p, .card li {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .card ul {
+      padding-left: 1.2rem;
+      margin-top: 0.5rem;
+    }
+
+    .card li {
+      margin-bottom: 0.45rem;
+    }
+
+    /* Profile Info List */
+    .info-row {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+    }
+
+    .info-label {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Badges */
+    .tag {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      margin-right: 0.4rem;
+      margin-bottom: 0.4rem;
+    }
+
+    /* Links inside cards */
+    .resource-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-top: 1rem;
+      margin-right: 1.25rem;
+    }
+
+    .resource-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary);
+      color: #94A3B8;
+      padding: 2rem 1.5rem;
+      margin-top: auto;
+      font-size: 0.88rem;
+    }
+
+    .footer-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-links a {
+      color: #CBD5E1;
+      text-decoration: none;
+      margin-left: 1.2rem;
+    }
+
+    .footer-links a:hover {
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 2.25rem 1.5rem; }
+      .hero h1 { font-size: 1.85rem; }
+      .info-row { grid-template-columns: 1fr; gap: 0.2rem; }
+    }
+  </style>
 </head>
 <body>
+
+  <!-- Header & Navigation -->
   <header>
-    <h1>Your Name</h1>
-    <p>SCST1133 Data Engineering Ecosystem</p>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#work">Selected Work</a>
-      <a href="#reflection">Reflection</a>
-    </nav>
+    <div class="nav-container">
+      <a href="#home" class="brand">[Nama Pendek] <span>SCST1133</span></a>
+      <nav>
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#profile" class="nav-link">Profile</a>
+        <a href="#learning" class="nav-link">Learning</a>
+        <a href="#work" class="nav-link">Work</a>
+        <a href="#reflection" class="nav-link">Reflection</a>
+        <a href="#summary" class="nav-link">Summary</a>
+        <a href="#sources" class="nav-link">Sources</a>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <section id="about">
-      <h2>Professional Profile</h2>
-      <p>Write a short professional introduction here.</p>
+    <!-- 01. HOME -->
+    <section id="home" class="page-section active">
+      <div class="hero">
+        <div class="hero-badge">Faculty of Computing · Universiti Teknologi Malaysia</div>
+        <h1>[Tajuk Utama / Nama Penuh Anda]</h1>
+        <p>[Tulis pengenalan ringkas 2–3 ayat tentang diri anda sebagai pelajar Data Engineering / Sains Komputer dan matlamat e-portfolio SCST1133 ini.]</p>
+        <div class="btn-group">
+          <a href="#work" class="btn btn-primary">Lihat Hasil Kerja</a>
+          <a href="#profile" class="btn btn-outline">Profil Saya</a>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>🎯 Fokus Kursus</h3>
+          <p>SCST1133 – Data Engineering Ecosystem memberi pendedahan kepada kemahiran berfikir, kerja berpasukan, industri teknologi, dan pengurusan data.</p>
+        </div>
+        <div class="card">
+          <h3>💻 Kemahiran Utama</h3>
+          <div style="margin-top: 0.5rem;">
+            <span class="tag">[Kemahiran 1]</span>
+            <span class="tag">[Kemahiran 2]</span>
+            <span class="tag">[Kemahiran 3]</span>
+            <span class="tag">GitHub</span>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section id="work">
-      <h2>Selected Work</h2>
-      <article>
-        <h3>Design Thinking and Figma</h3>
-        <img src="images/project-screenshot.png"
-             alt="Screenshot of my Figma prototype">
-        <p>Explain the artifact and your contribution.</p>
-      </article>
+    <!-- 02. PROFILE -->
+    <section id="profile" class="page-section">
+      <div class="section-header">
+        <span class="section-tag">02 · About Me</span>
+        <h1>Profil Pelajar</h1>
+      </div>
+
+      <div class="card">
+        <h2>Maklumat Peribadi</h2>
+        <div class="info-row">
+          <div class="info-label">Nama Penuh</div>
+          <div>[Nama Penuh Anda]</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Program / Tahun</div>
+          <div>[Contoh: Bachelor of Computer Science (Data Engineering), Tahun 1]</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Fakulti</div>
+          <div>Faculty of Computing, Universiti Teknologi Malaysia (UTM)</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Kursus / Seksyen</div>
+          <div>SCST1133 – Data Engineering Ecosystem ([Seksyen Anda])</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">E-mel</div>
+          <div>[emel.anda@graduate.utm.my]</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Pautan</div>
+          <div>
+            <a href="[Link GitHub Anda]" target="_blank" style="color: var(--accent); margin-right: 1rem;">GitHub ↗</a>
+            <a href="[Link LinkedIn Anda]" target="_blank" style="color: var(--accent);">LinkedIn ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Bio Ringkas</h2>
+        <p>[Tulis latar belakang ringkas, minat dalam bidang teknologi/data, dan perancangan kerjaya masa depan anda di sini.]</p>
+      </div>
     </section>
 
-    <section id="reflection">
-      <h2>Course Reflection</h2>
-      <p>Explain what you learned and what you would improve.</p>
+    <!-- 03. LEARNING JOURNEY -->
+    <section id="learning" class="page-section">
+      <div class="section-header">
+        <span class="section-tag">03 · Timeline</span>
+        <h1>Learning Journey</h1>
+      </div>
+
+      <div class="card">
+        <span class="tag">Minggu / Bulan 1</span>
+        <h3>[Tajuk Aktiviti / Modul 1]</h3>
+        <p>[Terangkan secara ringkas apa yang anda pelajari atau aktiviti yang disertai pada fasa ini.]</p>
+      </div>
+
+      <div class="card">
+        <span class="tag">Minggu / Bulan 2</span>
+        <h3>[Tajuk Aktiviti / Modul 2]</h3>
+        <p>[Terangkan secara ringkas apa yang anda pelajari atau aktiviti yang disertai pada fasa ini.]</p>
+      </div>
+    </section>
+
+    <!-- 04. SELECTED WORK -->
+    <section id="work" class="page-section">
+      <div class="section-header">
+        <span class="section-tag">04 · Portfolio</span>
+        <h1>Selected Work</h1>
+      </div>
+
+      <div class="card">
+        <span class="tag">CLO1</span>
+        <span class="tag">Industry Talk</span>
+        <h2>[Tajuk Tugasan 1: Contoh Industry Talk – Creative Thinking]</h2>
+        <p><strong>Tarikh:</strong> [Masukkan Tarikh] · <strong>Tempat:</strong> [Masukkan Tempat] · <strong>Penceramah:</strong> [Nama Penceramah]</p>
+        <p style="margin-top: 0.75rem;">[Tulis ringkasan dan refleksi anda mengenai ceramah/tugasan ini. Anda boleh nyatakan poin utama yang dipelajari dan kaitannya dengan bidang Data Engineering.]</p>
+        <div>
+          <a href="[Link Report PDF di GitHub]" target="_blank" class="resource-link">Laporan Kumpulan (PDF) ↗</a>
+          <a href="[Link Post LinkedIn]" target="_blank" class="resource-link">Post LinkedIn ↗</a>
+          <a href="[Link Repository GitHub]" target="_blank" class="resource-link">GitHub Repository ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="tag">Project / Video</span>
+        <h2>[Tajuk Tugasan 2: Contoh Group Video / Case Study]</h2>
+        <p>[Tulis penerangan ringkas mengenai projek atau video kumpulan anda serta peranan anda dalam tugasan tersebut.]</p>
+        <div>
+          <a href="[Link YouTube / Video]" target="_blank" class="resource-link">Tonton Video ↗</a>
+          <a href="[Link Dokumentasi]" target="_blank" class="resource-link">Dokumentasi ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. REFLECTION -->
+    <section id="reflection" class="page-section">
+      <div class="section-header">
+        <span class="section-tag">05 · Self-Evaluation</span>
+        <h1>Reflection</h1>
+      </div>
+
+      <div class="card">
+        <h2>Apa yang Saya Pelajari Sepanjang SCST1133?</h2>
+        <p>[Tulis refleksi keseluruhan anda tentang perkembangan diri dari awal semester hingga akhir—dari segi kemahiran teknikal, pemikiran kritis, dan komunikasi.]</p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Cabaran</h3>
+          <p>[Nyatakan cabaran utama yang dihadapi sepanjang kursus ini dan cara anda mengatasinya.]</p>
+        </div>
+        <div class="card">
+          <h3>Penambahbaikan Masa Depan</h3>
+          <p>[Nyatakan kemahiran atau tabiat kerja yang ingin anda tingkatkan untuk semester akan datang.]</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. COURSE SUMMARY -->
+    <section id="summary" class="page-section">
+      <div class="section-header">
+        <span class="section-tag">06 · Wrap-Up</span>
+        <h1>Course Summary</h1>
+      </div>
+
+      <div class="card">
+        <h2>Ringkasan Pencapaian SCST1133</h2>
+        <ul>
+          <li><strong>CLO1 – Pemikiran & Profesionalisme:</strong> [Ringkasan pencapaian anda]</li>
+          <li><strong>CLO2 – Komunikasi & Kerja Berpasukan:</strong> [Ringkasan pencapaian anda]</li>
+          <li><strong>CLO3 – Kesedaran Industri:</strong> [Ringkasan pencapaian anda]</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. SOURCES & THANKS -->
+    <section id="sources" class="page-section">
+      <div class="section-header">
+        <span class="section-tag">07 · Acknowledgements</span>
+        <h1>Sources and Thanks</h1>
+      </div>
+
+      <div class="card">
+        <h2>Penghargaan</h2>
+        <p>[Ucapkan terima kasih kepada pensyarah seperti Ts Dr Mohd Shahizan bin Othman, penceramah jemputan, ahli kumpulan, dan rakan-rakan yang membantu sepanjang tugasan.]</p>
+      </div>
+
+      <div class="card">
+        <h2>Alatan, Fon & Pengisytiharan AI</h2>
+        <ul>
+          <li><strong>Fon:</strong> Inter (Google Fonts)</li>
+          <li><strong>Hosting:</strong> GitHub Pages</li>
+          <li><strong>Gambar & Aset:</strong> [Nyatakan sumber gambar/poster/logo yang digunakan]</li>
+          <li><strong>Penggunaan AI:</strong> [Nyatakan jika anda menggunakan alatan AI untuk bantu susun atur kod atau semakan tatabahasa, manakala refleksi dan bukti adalah hasil kerja sendiri.]</li>
+        </ul>
+      </div>
     </section>
   </main>
 
-  <footer><p>© 2026 Your Name</p></footer>
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div>© 2026 [Nama Penuh Anda] · SCST1133 · Faculty of Computing, UTM</div>
+      <div class="footer-links">
+        <a href="[Link GitHub Anda]" target="_blank">GitHub</a>
+        <a href="[Link LinkedIn Anda]" target="_blank">LinkedIn</a>
+        <a href="mailto:[emel.anda@graduate.utm.my]">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script untuk navigasi SPA (bertukar halaman tanpa reload) -->
+  <script>
+    const links = document.querySelectorAll('.nav-link, .hero .btn, .brand');
+    const sections = document.querySelectorAll('.page-section');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    function showSection(hash) {
+      const targetId = (hash || '#home').replace('#', '');
+      let found = false;
+
+      sections.forEach(sec => {
+        if (sec.id === targetId) {
+          sec.classList.add('active');
+          found = true;
+        } else {
+          sec.classList.remove('active');
+        }
+      });
+
+      if (!found) {
+        document.getElementById('home').classList.add('active');
+      }
+
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + targetId);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('hashchange', () => showSection(window.location.hash));
+    window.addEventListener('DOMContentLoaded', () => showSection(window.location.hash));
+  </script>
 </body>
 </html>
