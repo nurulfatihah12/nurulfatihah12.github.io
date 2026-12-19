@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,12 +11,12 @@
     :root {
       --primary: #0F172A;      /* Deep Navy */
       --accent: #2563EB;       /* Tech Blue */
-      --accent-soft: #EFF6FF;  /* Light Blue Tint */
-      --bg: #F8FAFC;           /* Crisp Off-White */
-      --card-bg: #FFFFFF;      /* Pure White */
+      --accent-soft: #EFF6FF;  /* Soft Blue Tint */
+      --bg: #F8FAFC;           /* Clean Off-White */
+      --card-bg: #FFFFFF;      /* White */
       --text-main: #1E293B;    /* Slate Dark */
       --text-muted: #64748B;   /* Slate Gray */
-      --border: #E2E8F0;       /* Subtle Border */
+      --border: #E2E8F0;       /* Light Border */
       --radius: 12px;
       --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
     }
@@ -31,15 +31,15 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg);
       color: var(--text-main);
-      line-height: 1.65;
+      line-height: 1.7;
       display: flex;
       flex-direction: column;
       min-height: 100vh;
     }
 
-    /* Navigation Bar */
+    /* Header & Navigation */
     header {
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       position: sticky;
@@ -48,7 +48,7 @@
     }
 
     .nav-container {
-      max-width: 1080px;
+      max-width: 1040px;
       margin: 0 auto;
       padding: 0.9rem 1.5rem;
       display: flex;
@@ -72,25 +72,24 @@
     .brand span {
       background: var(--accent);
       color: #fff;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       padding: 0.2rem 0.5rem;
       border-radius: 6px;
       font-weight: 600;
-      letter-spacing: 0.02em;
     }
 
     nav {
       display: flex;
-      gap: 0.25rem;
+      gap: 0.2rem;
       flex-wrap: wrap;
     }
 
     nav a {
       text-decoration: none;
       color: var(--text-muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 500;
-      padding: 0.45rem 0.85rem;
+      padding: 0.45rem 0.8rem;
       border-radius: 8px;
       transition: all 0.2s ease;
     }
@@ -106,10 +105,10 @@
       font-weight: 600;
     }
 
-    /* Main Content Container */
+    /* Main Container */
     main {
       flex: 1;
-      max-width: 1080px;
+      max-width: 1040px;
       width: 100%;
       margin: 2.5rem auto;
       padding: 0 1.5rem;
@@ -117,7 +116,7 @@
 
     .page-section {
       display: none;
-      animation: fadeIn 0.35s ease;
+      animation: fadeIn 0.3s ease;
     }
 
     .page-section.active {
@@ -125,24 +124,24 @@
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     /* Section Header */
     .section-header {
-      margin-bottom: 2rem;
-      padding-bottom: 1rem;
+      margin-bottom: 1.75rem;
+      padding-bottom: 0.9rem;
       border-bottom: 2px solid var(--border);
     }
 
     .section-tag {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--accent);
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.35rem;
       display: inline-block;
     }
 
@@ -152,7 +151,21 @@
       letter-spacing: -0.025em;
     }
 
-    /* Hero Card (Home) */
+    /* Back link */
+    .back-link {
+      display: inline-block;
+      margin-bottom: 1rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Hero (Home) */
     .hero {
       background: linear-gradient(135deg, var(--primary) 0%, #1E293B 100%);
       color: #FFFFFF;
@@ -167,15 +180,15 @@
       background: rgba(37, 99, 235, 0.25);
       border: 1px solid rgba(96, 165, 250, 0.4);
       color: #BFDBFE;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      padding: 0.35rem 0.9rem;
+      padding: 0.3rem 0.85rem;
       border-radius: 99px;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.2rem;
     }
 
     .hero h1 {
-      font-size: 2.5rem;
+      font-size: 2.4rem;
       line-height: 1.2;
       margin-bottom: 1rem;
       letter-spacing: -0.03em;
@@ -183,23 +196,23 @@
 
     .hero p {
       color: #CBD5E1;
-      max-width: 650px;
-      font-size: 1.05rem;
+      max-width: 640px;
+      font-size: 1.02rem;
       margin-bottom: 2rem;
     }
 
     .btn-group {
       display: flex;
-      gap: 1rem;
+      gap: 0.9rem;
       flex-wrap: wrap;
     }
 
     .btn {
       display: inline-block;
-      padding: 0.7rem 1.4rem;
+      padding: 0.65rem 1.35rem;
       border-radius: 8px;
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       text-decoration: none;
       transition: all 0.2s ease;
     }
@@ -214,7 +227,7 @@
     }
 
     .btn-outline {
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.35);
       color: #FFFFFF;
     }
 
@@ -225,7 +238,7 @@
     /* Cards & Grids */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 1.5rem;
     }
 
@@ -256,7 +269,7 @@
     }
 
     .card ul {
-      padding-left: 1.2rem;
+      padding-left: 1.25rem;
       margin-top: 0.5rem;
     }
 
@@ -264,342 +277,6 @@
       margin-bottom: 0.45rem;
     }
 
-    /* Profile Info List */
+    /* Profile Table */
     .info-row {
       display: grid;
-      grid-template-columns: 160px 1fr;
-      padding: 0.75rem 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.95rem;
-    }
-
-    .info-row:last-child {
-      border-bottom: none;
-    }
-
-    .info-label {
-      font-weight: 600;
-      color: var(--primary);
-    }
-
-    /* Badges */
-    .tag {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 0.25rem 0.65rem;
-      border-radius: 6px;
-      margin-right: 0.4rem;
-      margin-bottom: 0.4rem;
-    }
-
-    /* Links inside cards */
-    .resource-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-      margin-top: 1rem;
-      margin-right: 1.25rem;
-    }
-
-    .resource-link:hover {
-      text-decoration: underline;
-    }
-
-    /* Footer */
-    footer {
-      background: var(--primary);
-      color: #94A3B8;
-      padding: 2rem 1.5rem;
-      margin-top: auto;
-      font-size: 0.88rem;
-    }
-
-    .footer-container {
-      max-width: 1080px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .footer-links a {
-      color: #CBD5E1;
-      text-decoration: none;
-      margin-left: 1.2rem;
-    }
-
-    .footer-links a:hover {
-      color: #FFFFFF;
-    }
-
-    @media (max-width: 640px) {
-      .hero { padding: 2.25rem 1.5rem; }
-      .hero h1 { font-size: 1.85rem; }
-      .info-row { grid-template-columns: 1fr; gap: 0.2rem; }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Header & Navigation -->
-  <header>
-    <div class="nav-container">
-      <a href="#home" class="brand">[Nama Pendek] <span>SCST1133</span></a>
-      <nav>
-        <a href="#home" class="nav-link active">Home</a>
-        <a href="#profile" class="nav-link">Profile</a>
-        <a href="#learning" class="nav-link">Learning</a>
-        <a href="#work" class="nav-link">Work</a>
-        <a href="#reflection" class="nav-link">Reflection</a>
-        <a href="#summary" class="nav-link">Summary</a>
-        <a href="#sources" class="nav-link">Sources</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <!-- 01. HOME -->
-    <section id="home" class="page-section active">
-      <div class="hero">
-        <div class="hero-badge">Faculty of Computing · Universiti Teknologi Malaysia</div>
-        <h1>[Tajuk Utama / Nama Penuh Anda]</h1>
-        <p>[Tulis pengenalan ringkas 2–3 ayat tentang diri anda sebagai pelajar Data Engineering / Sains Komputer dan matlamat e-portfolio SCST1133 ini.]</p>
-        <div class="btn-group">
-          <a href="#work" class="btn btn-primary">Lihat Hasil Kerja</a>
-          <a href="#profile" class="btn btn-outline">Profil Saya</a>
-        </div>
-      </div>
-
-      <div class="grid">
-        <div class="card">
-          <h3>🎯 Fokus Kursus</h3>
-          <p>SCST1133 – Data Engineering Ecosystem memberi pendedahan kepada kemahiran berfikir, kerja berpasukan, industri teknologi, dan pengurusan data.</p>
-        </div>
-        <div class="card">
-          <h3>💻 Kemahiran Utama</h3>
-          <div style="margin-top: 0.5rem;">
-            <span class="tag">[Kemahiran 1]</span>
-            <span class="tag">[Kemahiran 2]</span>
-            <span class="tag">[Kemahiran 3]</span>
-            <span class="tag">GitHub</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 02. PROFILE -->
-    <section id="profile" class="page-section">
-      <div class="section-header">
-        <span class="section-tag">02 · About Me</span>
-        <h1>Profil Pelajar</h1>
-      </div>
-
-      <div class="card">
-        <h2>Maklumat Peribadi</h2>
-        <div class="info-row">
-          <div class="info-label">Nama Penuh</div>
-          <div>[Nama Penuh Anda]</div>
-        </div>
-        <div class="info-row">
-          <div class="info-label">Program / Tahun</div>
-          <div>[Contoh: Bachelor of Computer Science (Data Engineering), Tahun 1]</div>
-        </div>
-        <div class="info-row">
-          <div class="info-label">Fakulti</div>
-          <div>Faculty of Computing, Universiti Teknologi Malaysia (UTM)</div>
-        </div>
-        <div class="info-row">
-          <div class="info-label">Kursus / Seksyen</div>
-          <div>SCST1133 – Data Engineering Ecosystem ([Seksyen Anda])</div>
-        </div>
-        <div class="info-row">
-          <div class="info-label">E-mel</div>
-          <div>[emel.anda@graduate.utm.my]</div>
-        </div>
-        <div class="info-row">
-          <div class="info-label">Pautan</div>
-          <div>
-            <a href="[Link GitHub Anda]" target="_blank" style="color: var(--accent); margin-right: 1rem;">GitHub ↗</a>
-            <a href="[Link LinkedIn Anda]" target="_blank" style="color: var(--accent);">LinkedIn ↗</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>Bio Ringkas</h2>
-        <p>[Tulis latar belakang ringkas, minat dalam bidang teknologi/data, dan perancangan kerjaya masa depan anda di sini.]</p>
-      </div>
-    </section>
-
-    <!-- 03. LEARNING JOURNEY -->
-    <section id="learning" class="page-section">
-      <div class="section-header">
-        <span class="section-tag">03 · Timeline</span>
-        <h1>Learning Journey</h1>
-      </div>
-
-      <div class="card">
-        <span class="tag">Minggu / Bulan 1</span>
-        <h3>[Tajuk Aktiviti / Modul 1]</h3>
-        <p>[Terangkan secara ringkas apa yang anda pelajari atau aktiviti yang disertai pada fasa ini.]</p>
-      </div>
-
-      <div class="card">
-        <span class="tag">Minggu / Bulan 2</span>
-        <h3>[Tajuk Aktiviti / Modul 2]</h3>
-        <p>[Terangkan secara ringkas apa yang anda pelajari atau aktiviti yang disertai pada fasa ini.]</p>
-      </div>
-    </section>
-
-    <!-- 04. SELECTED WORK -->
-    <section id="work" class="page-section">
-      <div class="section-header">
-        <span class="section-tag">04 · Portfolio</span>
-        <h1>Selected Work</h1>
-      </div>
-
-      <div class="card">
-        <span class="tag">CLO1</span>
-        <span class="tag">Industry Talk</span>
-        <h2>[Tajuk Tugasan 1: Contoh Industry Talk – Creative Thinking]</h2>
-        <p><strong>Tarikh:</strong> [Masukkan Tarikh] · <strong>Tempat:</strong> [Masukkan Tempat] · <strong>Penceramah:</strong> [Nama Penceramah]</p>
-        <p style="margin-top: 0.75rem;">[Tulis ringkasan dan refleksi anda mengenai ceramah/tugasan ini. Anda boleh nyatakan poin utama yang dipelajari dan kaitannya dengan bidang Data Engineering.]</p>
-        <div>
-          <a href="[Link Report PDF di GitHub]" target="_blank" class="resource-link">Laporan Kumpulan (PDF) ↗</a>
-          <a href="[Link Post LinkedIn]" target="_blank" class="resource-link">Post LinkedIn ↗</a>
-          <a href="[Link Repository GitHub]" target="_blank" class="resource-link">GitHub Repository ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <span class="tag">Project / Video</span>
-        <h2>[Tajuk Tugasan 2: Contoh Group Video / Case Study]</h2>
-        <p>[Tulis penerangan ringkas mengenai projek atau video kumpulan anda serta peranan anda dalam tugasan tersebut.]</p>
-        <div>
-          <a href="[Link YouTube / Video]" target="_blank" class="resource-link">Tonton Video ↗</a>
-          <a href="[Link Dokumentasi]" target="_blank" class="resource-link">Dokumentasi ↗</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05. REFLECTION -->
-    <section id="reflection" class="page-section">
-      <div class="section-header">
-        <span class="section-tag">05 · Self-Evaluation</span>
-        <h1>Reflection</h1>
-      </div>
-
-      <div class="card">
-        <h2>Apa yang Saya Pelajari Sepanjang SCST1133?</h2>
-        <p>[Tulis refleksi keseluruhan anda tentang perkembangan diri dari awal semester hingga akhir—dari segi kemahiran teknikal, pemikiran kritis, dan komunikasi.]</p>
-      </div>
-
-      <div class="grid">
-        <div class="card">
-          <h3>Cabaran</h3>
-          <p>[Nyatakan cabaran utama yang dihadapi sepanjang kursus ini dan cara anda mengatasinya.]</p>
-        </div>
-        <div class="card">
-          <h3>Penambahbaikan Masa Depan</h3>
-          <p>[Nyatakan kemahiran atau tabiat kerja yang ingin anda tingkatkan untuk semester akan datang.]</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 06. COURSE SUMMARY -->
-    <section id="summary" class="page-section">
-      <div class="section-header">
-        <span class="section-tag">06 · Wrap-Up</span>
-        <h1>Course Summary</h1>
-      </div>
-
-      <div class="card">
-        <h2>Ringkasan Pencapaian SCST1133</h2>
-        <ul>
-          <li><strong>CLO1 – Pemikiran & Profesionalisme:</strong> [Ringkasan pencapaian anda]</li>
-          <li><strong>CLO2 – Komunikasi & Kerja Berpasukan:</strong> [Ringkasan pencapaian anda]</li>
-          <li><strong>CLO3 – Kesedaran Industri:</strong> [Ringkasan pencapaian anda]</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- 07. SOURCES & THANKS -->
-    <section id="sources" class="page-section">
-      <div class="section-header">
-        <span class="section-tag">07 · Acknowledgements</span>
-        <h1>Sources and Thanks</h1>
-      </div>
-
-      <div class="card">
-        <h2>Penghargaan</h2>
-        <p>[Ucapkan terima kasih kepada pensyarah seperti Ts Dr Mohd Shahizan bin Othman, penceramah jemputan, ahli kumpulan, dan rakan-rakan yang membantu sepanjang tugasan.]</p>
-      </div>
-
-      <div class="card">
-        <h2>Alatan, Fon & Pengisytiharan AI</h2>
-        <ul>
-          <li><strong>Fon:</strong> Inter (Google Fonts)</li>
-          <li><strong>Hosting:</strong> GitHub Pages</li>
-          <li><strong>Gambar & Aset:</strong> [Nyatakan sumber gambar/poster/logo yang digunakan]</li>
-          <li><strong>Penggunaan AI:</strong> [Nyatakan jika anda menggunakan alatan AI untuk bantu susun atur kod atau semakan tatabahasa, manakala refleksi dan bukti adalah hasil kerja sendiri.]</li>
-        </ul>
-      </div>
-    </section>
-  </main>
-
-  <!-- Footer -->
-  <footer>
-    <div class="footer-container">
-      <div>© 2026 [Nama Penuh Anda] · SCST1133 · Faculty of Computing, UTM</div>
-      <div class="footer-links">
-        <a href="[Link GitHub Anda]" target="_blank">GitHub</a>
-        <a href="[Link LinkedIn Anda]" target="_blank">LinkedIn</a>
-        <a href="mailto:[emel.anda@graduate.utm.my]">Email</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Script untuk navigasi SPA (bertukar halaman tanpa reload) -->
-  <script>
-    const links = document.querySelectorAll('.nav-link, .hero .btn, .brand');
-    const sections = document.querySelectorAll('.page-section');
-    const navLinks = document.querySelectorAll('.nav-link');
-
-    function showSection(hash) {
-      const targetId = (hash || '#home').replace('#', '');
-      let found = false;
-
-      sections.forEach(sec => {
-        if (sec.id === targetId) {
-          sec.classList.add('active');
-          found = true;
-        } else {
-          sec.classList.remove('active');
-        }
-      });
-
-      if (!found) {
-        document.getElementById('home').classList.add('active');
-      }
-
-      navLinks.forEach(link => {
-        link.classList.toggle('active', link.getAttribute('href') === '#' + targetId);
-      });
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    window.addEventListener('hashchange', () => showSection(window.location.hash));
-    window.addEventListener('DOMContentLoaded', () => showSection(window.location.hash));
-  </script>
-</body>
-</html>
